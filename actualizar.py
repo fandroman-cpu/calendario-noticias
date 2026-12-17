@@ -3,8 +3,9 @@
 1. Descarga el calendario de la semana de ForexFactory (feed publico nfs.faireconomy.media).
 2. Lo deja tal cual en semana_actual.json: lo lee la RupturasV16 de cTrader en lugar de ir a ForexFactory.
 3. Lo acumula para siempre en noticias.csv (una fila por noticia: hora UTC, moneda, impacto, previsión, anterior).
-4. Rellena el DATO REAL de cada noticia con el "anterior" de su siguiente publicación, cuando aparece
-   (puede venir revisado: columna real_fuente).
+4. Rellena el DATO REAL de cada noticia: primero el de FXStreet (reales.csv, lo escribe fxstreet.py minutos despues
+   del dato) y, cuando sale la siguiente publicacion de la misma noticia, su "anterior" (puede venir revisado).
+   La columna real_fuente dice de donde sale.
 Si la descarga falla, no toca nada (la siguiente hora lo vuelve a intentar).
 Solo usa la biblioteca estándar de Python.
 """
@@ -63,6 +64,16 @@ def main():
             r["anterior"] = e["previous"]
         if (r["impacto"], r["prevision"], r["anterior"]) != antes:
             r["visto_utc"] = ahora      # solo cambia si algo ha cambiado (asi no se sube cada hora sin motivo)
+
+    # dato real de FXStreet (reales.csv), si todavia no hay ninguno
+    reales_fx = os.path.join(HERE, "reales.csv")
+    if os.path.exists(reales_fx):
+        with open(reales_fx, encoding="utf-8", newline="") as f:
+            for x in csv.DictReader(f):
+                r = filas.get((x["fecha_utc"], x["moneda"], x["noticia"]))
+                if r is not None and not r["real"]:
+                    r["real"] = x["real"]
+                    r["real_fuente"] = "FXStreet " + x["mensaje"]
 
     # dato real = "anterior" de la siguiente publicacion de la misma noticia
     por_noticia = {}

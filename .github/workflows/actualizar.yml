@@ -1,13 +1,16 @@
 name: calendario
 
-# Robot del calendario economico: cada hora, con el ordenador apagado, descarga el calendario de la semana
-# de ForexFactory, lo guarda en semana_actual.json (lo lee la RupturasV16 de cTrader) y lo acumula en
-# noticias.csv con el dato real cuando aparece. Si la descarga falla no toca nada.
+# Robot del calendario economico, con el ordenador apagado. Cada 15 minutos:
+#  - fxstreet.py: lee el canal publico de Telegram de FXStreet Espanol y guarda el DATO REAL de las noticias del
+#    calendario en reales.csv (solo numeros y el enlace al mensaje).
+#  - una vez por hora, actualizar.py: descarga el calendario de la semana de ForexFactory (semana_actual.json, lo lee
+#    la RupturasV16) y lo acumula en noticias.csv con el dato real.
+# Si una descarga falla no toca nada. GitHub puede retrasar unos minutos las ejecuciones programadas.
 
 on:
   schedule:
-    - cron: "7 * * * *"         # cada hora, en el minuto 7 (GitHub puede retrasarlo unos minutos)
-  workflow_dispatch:             # y a mano, desde la pestaña Actions
+    - cron: "7,22,37,52 * * * *"
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -26,18 +29,30 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Descargar y acumular el calendario
-        run: python actualizar.py
+      - name: Dato real (FXStreet)
+        run: python fxstreet.py
+
+      - name: Calendario (ForexFactory, una vez por hora)
+        run: |
+          if [ "$(date -u +%M)" -lt 15 ] || [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            python actualizar.py
+          else
+            echo "El calendario se descarga solo una vez por hora."
+          fi
 
       - name: Subirlo si ha cambiado
         run: |
-          if git diff --quiet -- semana_actual.json noticias.csv && [ -z "$(git status --porcelain -- semana_actual.json noticias.csv)" ]; then
-            echo "Sin cambios."
-            exit 0
+          git add -N reales.csv fxstreet_estado.json 2>/dev/null || true
+          if git diff --quiet -- semana_actual.json noticias.csv reales.csv; then
+            # sin datos nuevos: el ultimo mensaje leido se guarda solo una vez por hora
+            if [ "$(date -u +%M)" -ge 15 ] || git diff --quiet -- fxstreet_estado.json; then
+              echo "Sin cambios."
+              exit 0
+            fi
           fi
           git config user.name "calendario-robot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add semana_actual.json noticias.csv
+          git add semana_actual.json noticias.csv reales.csv fxstreet_estado.json
           git commit -m "Calendario: $(date -u +'%Y-%m-%d %H:%M') UTC"
           git pull --rebase
           git push
