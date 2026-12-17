@@ -6,7 +6,7 @@ name: calendario
 
 on:
   schedule:
-    - cron: "7 * * * *"         # cada hora, en el minuto 7
+    - cron: "7 * * * *"         # cada hora, en el minuto 7 (GitHub puede retrasarlo unos minutos)
   workflow_dispatch:             # y a mano, desde la pestaña Actions
 
 permissions:
