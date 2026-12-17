@@ -1,0 +1,43 @@
+name: calendario
+
+# Robot del calendario economico: cada hora, con el ordenador apagado, descarga el calendario de la semana
+# de ForexFactory, lo guarda en semana_actual.json (lo lee la RupturasV16 de cTrader) y lo acumula en
+# noticias.csv con el dato real cuando aparece. Si la descarga falla no toca nada.
+
+on:
+  schedule:
+    - cron: "7 * * * *"         # cada hora, en el minuto 7
+  workflow_dispatch:             # y a mano, desde la pestaña Actions
+
+permissions:
+  contents: write
+
+concurrency:
+  group: calendario
+  cancel-in-progress: false
+
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Descargar y acumular el calendario
+        run: python actualizar.py
+
+      - name: Subirlo si ha cambiado
+        run: |
+          if git diff --quiet -- semana_actual.json noticias.csv && [ -z "$(git status --porcelain -- semana_actual.json noticias.csv)" ]; then
+            echo "Sin cambios."
+            exit 0
+          fi
+          git config user.name "calendario-robot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add semana_actual.json noticias.csv
+          git commit -m "Calendario: $(date -u +'%Y-%m-%d %H:%M') UTC"
+          git pull --rebase
+          git push
