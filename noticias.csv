@@ -115,6 +115,8 @@ fecha_utc,moneda,impacto,noticia,prevision,anterior,real,real_fuente,visto_utc
 2026-12-17 23:30,JPY,Low,National Core CPI y/y,2.6%,2.2%,,,2026-12-17 10:54
 2026-12-18 00:00,NZD,Low,ANZ Business Confidence,,57.0,,,2026-12-17 10:54
 2026-12-18 00:01,GBP,Low,GfK Consumer Confidence,-21,-22,,,2026-12-17 10:54
+2026-12-18 02:53,JPY,High,BOJ Policy Rate,<1.50%,<1.25%,<1.25%,anterior de la publicacion del 2026-12-18,2026-12-18 07:09
+2026-12-18 02:53,JPY,High,Monetary Policy Statement,,,,,2026-12-18 07:09
 2026-12-18 03:30,JPY,High,BOJ Policy Rate,<1.50%,<1.25%,,,2026-12-17 10:54
 2026-12-18 03:30,JPY,High,Monetary Policy Statement,,,,,2026-12-17 10:54
 2026-12-18 06:30,JPY,High,BOJ Press Conference,,,,,2026-12-17 10:54
