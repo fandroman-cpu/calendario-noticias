@@ -34,7 +34,7 @@ fecha_utc,moneda,impacto,noticia,prevision,anterior,real,real_fuente,visto_utc
 2026-12-15 10:00,EUR,Low,ZEW Economic Sentiment,23.3,26.5,,,2026-12-17 10:54
 2026-12-15 12:00,USD,Low,FOMC Member Bowman Speaks,,,,,2026-12-17 10:54
 2026-12-15 13:15,CAD,Low,Housing Starts,248K,245K,,,2026-12-17 10:54
-2026-12-15 13:15,USD,Low,ADP Weekly Employment Change,,9.0K,,,2026-12-17 10:54
+2026-12-15 13:15,USD,Low,ADP Weekly Employment Change,,9.0K,1.3K,anterior de la publicacion del 2026-12-22,2026-12-17 10:54
 2026-12-15 13:30,CAD,Low,Wholesale Sales m/m,-1.7%,0.7%,,,2026-12-17 10:54
 2026-12-15 13:30,USD,High,Core PPI m/m,0.2%,0.3%,,,2026-12-17 10:54
 2026-12-15 13:30,USD,Low,Empire State Manufacturing Index,10.4,7.8,,,2026-12-17 10:54
@@ -81,7 +81,7 @@ fecha_utc,moneda,impacto,noticia,prevision,anterior,real,real_fuente,visto_utc
 2026-12-16 14:45,USD,Low,Flash Services PMI,54.5,54.7,,,2026-12-17 10:54
 2026-12-16 15:00,USD,Low,Business Inventories m/m,0.7%,0.5%,,,2026-12-17 10:54
 2026-12-16 15:00,USD,Low,NAHB Housing Market Index,25,25,,,2026-12-17 10:54
-2026-12-16 15:30,USD,Low,Crude Oil Inventories,2.1M,2.4M,,,2026-12-17 10:54
+2026-12-16 15:30,USD,Low,Crude Oil Inventories,2.1M,2.4M,-2.1M,anterior de la publicacion del 2026-12-23,2026-12-17 10:54
 2026-12-16 21:45,NZD,High,GDP q/q,0.5%,0.2%,,,2026-12-17 10:54
 2026-12-17 00:00,AUD,Low,MI Inflation Expectations,,5.3%,,,2026-12-17 10:54
 2026-12-17 00:30,AUD,High,Employment Change,21.5K,-43.5K,,,2026-12-17 10:54
@@ -99,16 +99,16 @@ fecha_utc,moneda,impacto,noticia,prevision,anterior,real,real_fuente,visto_utc
 2026-12-17 13:15,EUR,High,Monetary Policy Statement,,,,,2026-12-17 10:54
 2026-12-17 13:30,CAD,Low,Foreign Securities Purchases,15.48B,19.46B,,,2026-12-17 10:54
 2026-12-17 13:30,CAD,Low,IPPI m/m,-0.1%,0.3%,,,2026-12-17 10:54
-2026-12-17 13:30,CAD,Low,NHPI m/m,-0.1%,-0.2%,,,2026-12-17 10:54
+2026-12-17 13:30,CAD,Low,NHPI m/m,-0.1%,-0.2%,-0.2%,anterior de la publicacion del 2026-12-22,2026-12-17 10:54
 2026-12-17 13:30,CAD,Low,RMPI m/m,-2.3%,-1.0%,,,2026-12-17 10:54
 2026-12-17 13:30,USD,Low,Building Permits,1.31M,1.30M,,,2026-12-17 10:54
 2026-12-17 13:30,USD,Low,Housing Starts,1.26M,1.31M,,,2026-12-17 10:54
 2026-12-17 13:30,USD,Low,Import Prices m/m,-0.4%,1.1%,,,2026-12-17 10:54
 2026-12-17 13:30,USD,Medium,Philly Fed Manufacturing Index,12.3,6.3,,,2026-12-17 10:54
-2026-12-17 13:30,USD,Low,Unemployment Claims,195K,193K,,,2026-12-17 10:54
+2026-12-17 13:30,USD,Low,Unemployment Claims,195K,193K,181K,anterior de la publicacion del 2026-12-24,2026-12-17 10:54
 2026-12-17 13:45,EUR,High,ECB Press Conference,,,,,2026-12-17 10:54
 2026-12-17 15:00,USD,Low,Pending Home Sales m/m,0.2%,-4.7%,,,2026-12-17 10:54
-2026-12-17 15:30,USD,Low,Natural Gas Storage,-43B,-23B,,,2026-12-17 10:54
+2026-12-17 15:30,USD,Low,Natural Gas Storage,-43B,-23B,-55B,anterior de la publicacion del 2026-12-23,2026-12-17 10:54
 2026-12-17 19:00,GBP,Low,MPC Member Mann Speaks,,,,,2026-12-17 10:54
 2026-12-17 21:45,NZD,Low,FPI m/m,,-0.4%,,,2026-12-17 10:54
 2026-12-17 21:45,NZD,Low,Trade Balance,-1630M,-2772M,,,2026-12-17 10:54
@@ -133,3 +133,53 @@ fecha_utc,moneda,impacto,noticia,prevision,anterior,real,real_fuente,visto_utc
 2026-12-18 15:00,USD,Low,CB Leading Index m/m,-0.1%,-0.3%,,,2026-12-17 10:54
 2026-12-18 15:00,USD,Medium,Revised UoM Consumer Sentiment,55.8,55.7,,,2026-12-17 10:54
 2026-12-18 15:00,USD,Medium,Revised UoM Inflation Expectations,,3.5%,,,2026-12-17 10:54
+2026-12-21 00:30,AUD,Low,Private Sector Credit m/m,0.4%,0.4%,,,2026-12-21 12:16
+2026-12-21 01:00,CNY,Low,1-y Loan Prime Rate,3.00%,3.00%,,,2026-12-21 12:16
+2026-12-21 01:00,CNY,Low,5-y Loan Prime Rate,3.50%,3.50%,,,2026-12-21 12:16
+2026-12-21 02:00,NZD,Low,Credit Card Spending y/y,,5.0%,,,2026-12-21 12:16
+2026-12-21 11:00,EUR,Low,German Buba Monthly Report,,,,,2026-12-21 12:16
+2026-12-21 11:00,GBP,Low,CBI Realized Sales,8,9,,,2026-12-21 12:16
+2026-12-21 15:00,EUR,Low,Consumer Confidence,-17,-17,,,2026-12-21 12:16
+2026-12-22 00:30,AUD,Low,Monetary Policy Meeting Minutes,,,,,2026-12-21 12:16
+2026-12-22 05:00,JPY,Low,BOJ Core CPI y/y,,2.3%,,,2026-12-21 12:16
+2026-12-22 07:00,GBP,Low,Current Account,-20.1B,-19.9B,,,2026-12-21 12:16
+2026-12-22 07:00,GBP,Low,Final GDP q/q,0.7%,0.7%,,,2026-12-21 12:16
+2026-12-22 07:00,GBP,Low,Public Sector Net Borrowing,10.9B,17.0B,,,2026-12-21 12:16
+2026-12-22 07:00,GBP,Low,Revised Business Investment q/q,0.4%,0.4%,,,2026-12-21 12:16
+2026-12-22 07:02,CNY,Low,Foreign Direct Investment ytd/y,,-2.4%,,,2026-12-21 12:16
+2026-12-22 13:15,USD,Low,ADP Weekly Employment Change,,1.3K,,,2026-12-21 12:16
+2026-12-22 13:30,CAD,Low,NHPI m/m,-0.1%,-0.2%,,,2026-12-21 12:16
+2026-12-22 14:00,CNY,Low,CB Leading Index m/m,,-0.3%,,,2026-12-21 12:16
+2026-12-22 15:00,USD,Medium,CB Consumer Confidence,101.6,103.3,,,2026-12-21 12:16
+2026-12-22 15:00,USD,Low,Richmond Manufacturing Index,4,3,,,2026-12-21 12:16
+2026-12-22 21:30,USD,Low,API Weekly Statistical Bulletin,,,,,2026-12-21 12:16
+2026-12-22 23:50,JPY,Low,Monetary Policy Meeting Minutes,,,,,2026-12-21 12:16
+2026-12-23 09:00,CHF,Low,UBS Economic Expectations,,2.3,,,2026-12-21 12:16
+2026-12-23 13:30,CAD,High,GDP m/m,0.2%,-0.3%,,,2026-12-21 12:16
+2026-12-23 13:30,USD,Low,Core Durable Goods Orders m/m,0.4%,0.5%,,,2026-12-21 12:16
+2026-12-23 13:30,USD,High,Core PCE Price Index m/m,0.2%,0.3%,,,2026-12-21 12:16
+2026-12-23 13:30,USD,Low,Durable Goods Orders m/m,-0.5%,0.2%,,,2026-12-21 12:16
+2026-12-23 13:30,USD,Medium,Final GDP Price Index q/q,1.9%,1.9%,,,2026-12-21 12:16
+2026-12-23 13:30,USD,High,Final GDP q/q,4.3%,4.3%,,,2026-12-21 12:16
+2026-12-23 13:30,USD,Low,Personal Income m/m,0.3%,0.7%,,,2026-12-21 12:16
+2026-12-23 13:30,USD,Low,Personal Spending m/m,0.3%,0.3%,,,2026-12-21 12:16
+2026-12-23 15:00,USD,Low,New Home Sales,655K,701K,,,2026-12-21 12:16
+2026-12-23 15:30,USD,Low,Crude Oil Inventories,,-2.1M,,,2026-12-21 12:16
+2026-12-23 17:00,USD,Low,Natural Gas Storage,,-55B,,,2026-12-21 12:16
+2026-12-23 18:30,CAD,Low,BOC Summary of Deliberations,,,,,2026-12-21 12:16
+2026-12-23 23:50,JPY,Low,SPPI y/y,4.0%,4.2%,,,2026-12-21 12:16
+2026-12-24 01:05,JPY,High,BOJ Gov Ueda Speaks,,,,,2026-12-21 12:16
+2026-12-24 07:02,EUR,Holiday,German Bank Holiday,,,,,2026-12-21 12:16
+2026-12-24 13:30,USD,Low,Unemployment Claims,190K,181K,,,2026-12-21 12:16
+2026-12-24 20:00,NZD,Holiday,Bank Holiday,,,,,2026-12-21 12:16
+2026-12-24 21:00,AUD,Holiday,Bank Holiday,,,,,2026-12-21 12:16
+2026-12-24 23:30,JPY,Medium,Tokyo Core CPI y/y,3.2%,2.9%,,,2026-12-21 12:16
+2026-12-24 23:30,JPY,Low,Unemployment Rate,2.4%,2.4%,,,2026-12-21 12:16
+2026-12-25 05:00,JPY,Low,Housing Starts y/y,0.5%,-10.0%,,,2026-12-21 12:16
+2026-12-25 07:00,CHF,Holiday,Bank Holiday,,,,,2026-12-21 12:16
+2026-12-25 07:01,EUR,Holiday,French Bank Holiday,,,,,2026-12-21 12:16
+2026-12-25 07:02,EUR,Holiday,German Bank Holiday,,,,,2026-12-21 12:16
+2026-12-25 07:03,EUR,Holiday,Italian Bank Holiday,,,,,2026-12-21 12:16
+2026-12-25 08:00,GBP,Holiday,Bank Holiday,,,,,2026-12-21 12:16
+2026-12-25 13:00,CAD,Holiday,Bank Holiday,,,,,2026-12-21 12:16
+2026-12-25 13:00,USD,Holiday,Bank Holiday,,,,,2026-12-21 12:16
