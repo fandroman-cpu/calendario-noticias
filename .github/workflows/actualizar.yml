@@ -3,9 +3,10 @@ name: calendario
 # Robot del calendario economico, con el ordenador apagado. Cada 15 minutos:
 #  - fxstreet.py: lee el canal publico de Telegram de FXStreet Espanol y guarda el DATO REAL de las noticias del
 #    calendario en reales.csv (solo numeros y el enlace al mensaje).
-#  - una vez por hora, actualizar.py: descarga el calendario de la semana de ForexFactory (semana_actual.json, lo lee
+#  - actualizar.py: descarga el calendario de la semana de ForexFactory (semana_actual.json, lo lee
 #    la RupturasV16) y lo acumula en noticias.csv con el dato real.
-# Si una descarga falla no toca nada. GitHub puede retrasar unos minutos las ejecuciones programadas.
+# Si una descarga falla no toca nada. GitHub se salta muchas ejecuciones programadas (el 19-21/12/2026 solo arranco
+# cada 3-6 horas): por eso nada depende del minuto en que arranca; cada ejecucion descarga el calendario.
 
 on:
   schedule:
@@ -32,20 +33,16 @@ jobs:
       - name: Dato real (FXStreet)
         run: python fxstreet.py
 
-      - name: Calendario (ForexFactory, una vez por hora)
-        run: |
-          if [ "$(date -u +%M)" -lt 15 ] || [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
-            python actualizar.py
-          else
-            echo "El calendario se descarga solo una vez por hora."
-          fi
+      - name: Calendario (ForexFactory)
+        run: python actualizar.py
 
       - name: Subirlo si ha cambiado
         run: |
           git add -N reales.csv fxstreet_estado.json 2>/dev/null || true
           if git diff --quiet -- semana_actual.json noticias.csv reales.csv; then
-            # sin datos nuevos: el ultimo mensaje leido se guarda solo una vez por hora
-            if [ "$(date -u +%M)" -ge 15 ] || git diff --quiet -- fxstreet_estado.json; then
+            # sin datos nuevos: el ultimo mensaje leido se guarda como mucho una vez por hora
+            edad=$(( $(date -u +%s) - $(git log -1 --format=%ct) ))
+            if [ "$edad" -lt 3300 ] || git diff --quiet -- fxstreet_estado.json; then
               echo "Sin cambios."
               exit 0
             fi
